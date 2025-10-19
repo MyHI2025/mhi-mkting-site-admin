@@ -14,8 +14,8 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "@myhealthintegral/shared": "file:../mhi-mkting-site-shared",
     "@hookform/resolvers": "^3.10.0",
+    "@myhealthintegral/shared": "file:../mhi-mkting-site-shared",
     "@radix-ui/react-accordion": "^1.2.4",
     "@radix-ui/react-aspect-ratio": "^1.1.3",
     "@radix-ui/react-avatar": "^1.1.4",
@@ -70,6 +70,7 @@
   "devDependencies": {
     "@tailwindcss/typography": "^0.5.16",
     "@tailwindcss/vite": "^4.0.0",
+    "@types/node": "^24.8.1",
     "@types/react": "^18.3.18",
     "@types/react-dom": "^18.3.5",
     "@vitejs/plugin-react": "^4.3.4",
