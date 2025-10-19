@@ -54,17 +54,17 @@ export default function AdminThemePage() {
   const [activeTab, setActiveTab] = useState("colors");
   const [previewMode, setPreviewMode] = useState(false);
 
-  // Default theme values
+    // Default theme values - MHI Brand Colors
   const defaultTheme = {
-    primary: "#3B82F6",
-    secondary: "#6B7280",
-    accent: "#10B981",
+    primary: "#00292E",      // Deep Blue-Green (MHI Primary)
+    secondary: "#054854",    // Teal (MHI Secondary)
+    accent: "#64B2C1",       // Light Teal (MHI Accent)
     background: "#FFFFFF",
-    foreground: "#111827",
-    muted: "#F3F4F6",
-    border: "#E5E7EB",
-    fontFamily: "Inter, sans-serif",
-    headingFont: "Inter, sans-serif",
+    foreground: "#00292E",   // Deep Blue-Green for text
+    muted: "#DDDDDD",        // Light Grey
+    border: "#DDDDDD",       // Light Grey
+    fontFamily: "Montserrat, sans-serif",
+    headingFont: "Montserrat, sans-serif",
     fontSize: "medium" as const,
     lineHeight: "normal" as const,
   };
@@ -191,54 +191,54 @@ export default function AdminThemePage() {
     }
   };
 
-  // Color presets
+  // Color presets - MHI Brand Themes
   const colorPresets = [
     {
-      name: "Default Blue",
+      name: "MHI Brand",
       colors: {
-        primary: "#3B82F6",
-        secondary: "#6B7280",
-        accent: "#10B981",
+        primary: "#00292E",      // Deep Blue-Green
+        secondary: "#054854",    // Teal
+        accent: "#64B2C1",       // Light Teal
         background: "#FFFFFF",
-        foreground: "#111827",
-        muted: "#F3F4F6",
-        border: "#E5E7EB",
+        foreground: "#00292E",
+        muted: "#DDDDDD",
+        border: "#DDDDDD",
       }
     },
     {
-      name: "Purple Theme",
+      name: "MHI Vibrant",
       colors: {
-        primary: "#8B5CF6",
-        secondary: "#6B7280",
-        accent: "#F59E0B",
+        primary: "#00AEEF",      // Bright Blue
+        secondary: "#107082",    // Medium Teal
+        accent: "#F99927",       // Vivid Orange
         background: "#FFFFFF",
-        foreground: "#111827",
-        muted: "#F3F4F6",
-        border: "#E5E7EB",
+        foreground: "#00292E",
+        muted: "#DDDDDD",
+        border: "#DDDDDD",
       }
     },
     {
-      name: "Green Healthcare",
+      name: "MHI Warm",
       colors: {
-        primary: "#059669",
-        secondary: "#6B7280",
-        accent: "#3B82F6",
+        primary: "#EC7216",      // Deep Orange
+        secondary: "#F99927",    // Vivid Orange
+        accent: "#F0CDA1",       // Soft Peach
         background: "#FFFFFF",
-        foreground: "#111827",
-        muted: "#F0FDF4",
-        border: "#D1FAE5",
+        foreground: "#00292E",
+        muted: "#DDDDDD",
+        border: "#DDDDDD",
       }
     },
     {
-      name: "Dark Mode",
+      name: "MHI Dark",
       colors: {
-        primary: "#60A5FA",
-        secondary: "#9CA3AF",
-        accent: "#34D399",
-        background: "#111827",
-        foreground: "#F9FAFB",
-        muted: "#1F2937",
-        border: "#374151",
+        primary: "#64B2C1",      // Light Teal
+        secondary: "#107082",    // Medium Teal
+        accent: "#00AEEF",       // Bright Blue
+        background: "#00292E",   // Deep Blue-Green
+        foreground: "#FFFFFF",
+        muted: "#054854",        // Teal
+        border: "#107082",       // Medium Teal
       }
     },
   ];
@@ -418,7 +418,8 @@ export default function AdminThemePage() {
                         {...typographyForm.register("fontFamily")}
                         data-testid="select-font-family"
                       >
-                        <option value="Inter, sans-serif">Inter (Default)</option>
+                        <option value="Montserrat, sans-serif">Montserrat (MHI Brand)</option>
+                        <option value="Inter, sans-serif">Inter</option>
                         <option value="Arial, sans-serif">Arial</option>
                         <option value="Helvetica, sans-serif">Helvetica</option>
                         <option value="Georgia, serif">Georgia</option>
@@ -437,7 +438,8 @@ export default function AdminThemePage() {
                         {...typographyForm.register("headingFont")}
                         data-testid="select-heading-font"
                       >
-                        <option value="Inter, sans-serif">Inter (Default)</option>
+                        <option value="Montserrat, sans-serif">Montserrat (MHI Brand)</option>
+                        <option value="Inter, sans-serif">Inter</option>
                         <option value="Arial, sans-serif">Arial</option>
                         <option value="Helvetica, sans-serif">Helvetica</option>
                         <option value="Georgia, serif">Georgia</option>

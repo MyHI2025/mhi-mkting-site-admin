@@ -2,7 +2,7 @@ import { useState } from "react";
 import { useQuery, useMutation } from "@tanstack/react-query";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { Plus, Edit, Trash2, Image as ImageIcon, Users } from "lucide-react";
+import { Plus, Edit, Trash2, Image as ImageIcon, Users, X } from "lucide-react";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
@@ -305,7 +305,7 @@ export default function AdminTeamPage() {
                           </SelectTrigger>
                         </FormControl>
                         <SelectContent>
-                          {TITLE_OPTIONS.map((title) => (
+                          {TITLE_OPTIONS.map((title: string) => (
                             <SelectItem key={title} value={title}>
                               {title}
                             </SelectItem>
@@ -394,6 +394,61 @@ export default function AdminTeamPage() {
                         value={field.value || ""}
                       />
                     </FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+
+              {/* Key Expertise (Achievements) */}
+              <FormField
+                control={form.control}
+                name="achievements"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>Key Expertise</FormLabel>
+                    <div className="space-y-2">
+                      {(field.value || []).map((expertise: string, index: number) => (
+                        <div key={index} className="flex gap-2">
+                          <Input
+                            data-testid={`input-expertise-${index}`}
+                            placeholder="e.g., Healthcare Technology Innovation"
+                            value={expertise}
+                            onChange={(e) => {
+                              const newAchievements = [...(field.value || [])];
+                              newAchievements[index] = e.target.value;
+                              field.onChange(newAchievements);
+                            }}
+                          />
+                          <Button
+                            data-testid={`button-remove-expertise-${index}`}
+                            type="button"
+                            variant="outline"
+                            size="icon"
+                            onClick={() => {
+                              const newAchievements = (field.value || []).filter((_: string, i: number) => i !== index);
+                              field.onChange(newAchievements);
+                            }}
+                          >
+                            <X className="h-4 w-4" />
+                          </Button>
+                        </div>
+                      ))}
+                      <Button
+                        data-testid="button-add-expertise"
+                        type="button"
+                        variant="outline"
+                        size="sm"
+                        onClick={() => {
+                          field.onChange([...(field.value || []), ""]);
+                        }}
+                      >
+                        <Plus className="h-4 w-4 mr-2" />
+                        Add Expertise
+                      </Button>
+                    </div>
+                    <p className="text-sm text-muted-foreground">
+                      Add areas of expertise displayed as tags on the About page
+                    </p>
                     <FormMessage />
                   </FormItem>
                 )}
