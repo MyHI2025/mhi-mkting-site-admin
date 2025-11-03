@@ -18,7 +18,6 @@
       "@ui/*": ["src/components/ui/*"],
       "@contexts/*": ["src/contexts/*"],
       "@assets/*": ["attached_assets/*"],
-      "@shared/*": ["../mhi-mkting-site-shared/*"]
     },
     "types": ["node", "vite/client"]
   },
