@@ -1,5 +1,5 @@
 import { lazy, Suspense, useEffect } from "react";
-import { Switch, Route } from "wouter";
+import { Switch, Route, Redirect } from "wouter";
 import { queryClient } from "./lib/queryClient";
 import { QueryClientProvider } from "@tanstack/react-query";
 import { Toaster } from "@/components/ui/toaster";
@@ -64,8 +64,8 @@ function Router() {
     <Suspense fallback={<PageLoader />}>
       <Switch>
         {/* Public marketing routes */}
-        <Route path="/" component={Home} />
-        <Route path="/patients" component={Patients} />
+        <Route path="/" component={() => <Redirect to="/admin/dashboard" />} />
+        {/* <Route path="/patients" component={Patients} />
         <Route path="/providers" component={Providers} />
         <Route path="/physicians" component={Physicians} />
         <Route path="/hospitals" component={Hospitals} />
@@ -83,7 +83,7 @@ function Router() {
         <Route path="/blog/:id" component={BlogDetail} />
         <Route path="/pricing" component={Pricing} />
         <Route path="/privacy-policy" component={PrivacyPolicy} />
-        <Route path="/terms-of-use" component={TermsOfUse} />
+        <Route path="/terms-of-use" component={TermsOfUse} /> */}
         
         {/* Admin routes - explicitly handle all admin paths */}
         <Route path="/admin/login" component={AdminLoginPage} />
