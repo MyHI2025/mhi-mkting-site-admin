@@ -191,7 +191,7 @@ export default function MediaLibrary({
   // Delete mutation
   const deleteMutation = useMutation({
     mutationFn: async (id: string) => {
-      return apiRequest(`/api/admin/media/${id}`, "DELETE");
+      return apiRequest(`/api/v1/admin/media/${id}`, "DELETE");
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: [api.admin.media] });
