@@ -154,7 +154,7 @@ export default function AdminMediaPage() {
 
   // Delete media mutation
   const deleteMediaMutation = useMutation({
-    mutationFn: (id: string) => apiRequest(`/api/admin/media/${id}`, "DELETE"),
+    mutationFn: (id: string) => apiRequest(`/api/v1/admin/media/${id}`, "DELETE"),
     onSuccess: () => {
       queryClient.invalidateQueries({
         queryKey: [api.admin.media],
