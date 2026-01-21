@@ -42,6 +42,7 @@ import { queryClient, apiRequest } from "@/lib/queryClient";
 import { api } from "@/lib/api";
 import { z } from "zod";
 import type { Page } from "@myhi2025/shared";
+import { useEditing } from "@/contexts/EditingContext";
 
 const articleFormSchema = z.object({
   title: z.string().min(1, "Title is required"),
@@ -77,6 +78,7 @@ const userTypes = [
 
 export default function AdminArticlesPage() {
   const { toast } = useToast();
+  const {toggleEditMode} = useEditing();
   const [isFormDialogOpen, setIsFormDialogOpen] = useState(false);
   const [isDeleteDialogOpen, setIsDeleteDialogOpen] = useState(false);
   const [editingArticle, setEditingArticle] = useState<Page | null>(null);
@@ -590,7 +592,7 @@ export default function AdminArticlesPage() {
                 {editingArticle && (
                   <div className="mt-3 pt-3 border-t border-blue-200 dark:border-blue-800">
                     <Link
-                      href={`/blog/${editingArticle.slug}?edit=true`}
+                      href={`/${editingArticle.slug}?edit=true`}
                       target="_blank"
                     >
                       <Button
@@ -598,6 +600,9 @@ export default function AdminArticlesPage() {
                         size="sm"
                         className="w-full"
                         type="button"
+                        onClick={() => {
+                          toggleEditMode(true);
+                        }}
                       >
                         <ExternalLink className="mr-2 h-4 w-4" />
                         Edit Full Content for This Article

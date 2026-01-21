@@ -85,6 +85,8 @@ function Router() {
         <Route path="/privacy-policy" component={PrivacyPolicy} />
         <Route path="/terms-of-use" component={TermsOfUse} /> */}
         
+        <Route path="/blog" component={Blog} />
+        <Route path="/blog/:id" component={BlogDetail} />
         {/* Admin routes - explicitly handle all admin paths */}
         <Route path="/admin/login" component={AdminLoginPage} />
         <Route path="/admin/dashboard">
