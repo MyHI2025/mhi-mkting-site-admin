@@ -4,7 +4,7 @@ import { api } from '@/lib/api';
 
 interface EditingContextType {
   isEditMode: boolean;
-  toggleEditMode: () => void;
+  toggleEditMode: (value?: boolean) => void;
   isAdmin: boolean;
   currentUser: any | null;
 }
@@ -70,8 +70,8 @@ export function EditingProvider({ children }: EditingProviderProps) {
 
   const isAdmin = Boolean(currentUser?.id);
 
-  const toggleEditMode = () => {
-    setIsEditMode(!isEditMode);
+  const toggleEditMode = (value?: boolean) => {
+    setIsEditMode(value !== undefined ? value : !isEditMode);
   };
 
   // Listen for escape key to exit edit mode
