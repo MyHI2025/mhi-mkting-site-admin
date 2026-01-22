@@ -9,5 +9,5 @@
     }
   ],
   "buildCommand": "pnpm build",
-  "installCommand": "pnpm install --filter ./apps/marketing..."
+  "installCommand": "pnpm install"
 }
