@@ -1,4 +1,4 @@
-import { useRoute, Link } from "wouter";
+import { useRoute, Link, useSearchParams } from "wouter";
 import { useQuery } from "@tanstack/react-query";
 import Header from "@/components/layout/header";
 import Footer from "@/components/layout/footer";
@@ -18,6 +18,8 @@ import {
   Heart,
   Users
 } from "lucide-react";
+import { useEffect } from "react";
+import { useEditing } from "@/contexts/EditingContext";
 
 interface Page {
   id: string;
@@ -32,24 +34,32 @@ interface Page {
 }
 
 export default function JobDetail() {
-  const [, params] = useRoute("/career/:id");
+  const [, params] = useRoute("/careers/:id");
+  const [searchParams] = useSearchParams();
   const jobId = params?.id;
   const { toast } = useToast();
+  const {toggleEditMode} = useEditing();
   
   // Fetch the job page by slug
-  const { data: pages, isLoading, error } = useQuery<Page[]>({
+  const { data: pages, isLoading, error } = useQuery<Page[]>(({
     queryKey: [api.public.pages],
     enabled: !!jobId,
-  });
+  }));
 
-  // Construct full slug from jobId (URL has /career/1, but slug in DB is career/1)
-  const fullSlug = jobId ? `career/${jobId}` : '';
+  // Construct full slug from jobId (URL has /careers/1, but slug in DB is careers/1)
+  const fullSlug = jobId ? `careers/${jobId}` : '';
   const job = Array.isArray(pages) ? pages.find((p: Page) => p.slug === fullSlug && p.pageType === "job") : undefined;
 
   useSEO({
     title: job ? `${job.title} - Careers | My Health Integral` : "Job Not Found - My Health Integral",
     description: job ? job.description : "Job position not found at My Health Integral.",
   });
+
+  useEffect(() => {
+      if (searchParams.get("edit") === "true") {
+        toggleEditMode(true);
+      }
+    }, []);
 
   const copyJobLink = async () => {
     const url = window.location.href;
@@ -137,7 +147,7 @@ export default function JobDetail() {
               <span className="text-foreground">{job.title}</span>
             </div>
             <Link href="/career">
-              <Button variant="ghost" className="p-0 h-auto font-normal text-primary hover:text-primary/80" data-testid="back-to-careers">
+              <Button variant="ghost" className="p-2 h-auto font-normal text-primary hover:text-primary/80" data-testid="back-to-careers">
                 <ArrowLeft className="mr-2 h-4 w-4" />
                 Back to All Jobs
               </Button>
