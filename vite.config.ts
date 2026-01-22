@@ -10,6 +10,12 @@ export default defineConfig(({mode}) => {
 
   return {
   plugins: [react()],
+  optimizeDeps: {
+    include: ['@myhi2025/shared'],
+  },
+  ssr: {
+    noExternal: ['@myhi2025/shared'],
+  },
   resolve: {
     alias: {
       "@": path.resolve(__dirname, "./src"),
