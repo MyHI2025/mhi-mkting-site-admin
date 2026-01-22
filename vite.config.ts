@@ -7,6 +7,12 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
 export default defineConfig({
   plugins: [react()],
+  optimizeDeps: {
+    include: ['@myhi2025/shared'],
+  },
+  ssr: {
+    noExternal: ['@myhi2025/shared'],
+  },
   resolve: {
     alias: {
       "@": path.resolve(__dirname, "./src"),
@@ -16,9 +22,6 @@ export default defineConfig({
   build: {
     outDir: path.resolve(__dirname, "dist"),
     emptyOutDir: true,
-    rollupOptions: {
-      external: ['@myhi2025/shared'],
-    }
   },
   server: {
     port: 5174,
