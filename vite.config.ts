@@ -16,6 +16,9 @@ export default defineConfig({
   build: {
     outDir: path.resolve(__dirname, "dist"),
     emptyOutDir: true,
+    rollupOptions: {
+      external: ['@myhi2025/shared'],
+    }
   },
   server: {
     port: 5174,
